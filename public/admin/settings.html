@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#F05A28">
+    <link rel="apple-touch-icon" href="/img/icons/icon-192x192.webp">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración | Admin</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <style>
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+
+<body class="bg-slate-50 font-sans text-brand-black antialiased" style="display: none;">
+
+    <div class="flex h-screen overflow-hidden">
+        
+        <div id="admin-sidebar" class="md:flex-shrink-0"></div>
+
+        <main class="flex-1 flex flex-col h-screen overflow-y-auto w-full relative custom-scroll">
+            
+            <header class="bg-white border-b border-gray-200 p-4 flex justify-between items-center md:hidden sticky top-0 z-20">
+                <span class="font-black text-brand-black">CONFIGURACIÓN</span>
+            </header>
+
+            <div class="p-6 md:p-12 max-w-6xl mx-auto w-full pb-24 md:pb-12">
+                
+                <h1 class="text-3xl md:text-4xl font-black mb-2 text-brand-black tracking-tight">Configuración</h1>
+                <p class="text-gray-500 mb-10 text-sm font-medium">Estado de integraciones y pasarelas.</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                    <div class="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-xl relative overflow-hidden">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center">
+                                    <img src="https://logotipoz.com/wp-content/uploads/2021/10/version-horizontal-large-logo-mercado-pago.webp" class="w-10 object-contain">
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-xl text-gray-900">Mercado Pago</h3>
+                                    <p class="text-[10px] text-gray-400 font-black uppercase tracking-widest mt-1">Pasarela de Pagos</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest bg-green-100 text-green-600 border border-green-200">
+                                ACTIVO
+                            </span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4">
+                            Procesa pagos con tarjeta de crédito, débito y PSE. Configurado mediante variables de entorno seguras.
+                        </p>
+                        <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 flex items-center gap-3">
+                            <i class="fa-solid fa-server text-gray-400"></i>
+                            <p class="text-xs text-gray-500 font-medium">Gestión vía Servidor (Cloud Functions)</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-xl relative overflow-hidden">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 bg-[#00D6D6]/10 rounded-2xl flex items-center justify-center">
+                                    <span class="text-[#00D6D6] font-black text-xl">ADDI</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-xl text-gray-900">Crédito ADDI</h3>
+                                    <p class="text-[10px] text-gray-400 font-black uppercase tracking-widest mt-1">Buy Now, Pay Later</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest bg-red-100 text-red-600 border border-red-200">
+                                DESACTIVADO
+                            </span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4">
+                            Permite a tus clientes pagar a cuotas sin tarjeta de crédito. Integración directa B2B.
+                        </p>
+                        <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 flex items-center gap-3">
+                            <i class="fa-solid fa-code text-gray-400"></i>
+                            <p class="text-xs text-gray-500 font-medium">Configurado en Variables de Entorno (.env)</p>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <a href="https://aliados.addi.com/" target="_blank" class="text-[10px] font-bold text-[#00D6D6] hover:underline flex items-center gap-1">
+                                Ir al Dashboard de Aliados <i class="fa-solid fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Sistecrédito Card -->
+                    <div class="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-xl relative overflow-hidden">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center">
+                                    <span class="text-green-600 font-black text-xl">SC</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-xl text-gray-900">Sistecrédito</h3>
+                                    <p class="text-[10px] text-gray-400 font-black uppercase tracking-widest mt-1">Crédito de Consumo</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest bg-green-100 text-green-600 border border-green-200">
+                                ACTIVO
+                            </span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4">
+                            Permite a tus clientes comprar a crédito de forma inmediata y pagar después. Integración directa B2B.
+                        </p>
+                        <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 flex items-center gap-3">
+                            <i class="fa-solid fa-server text-gray-400"></i>
+                            <p class="text-xs text-gray-500 font-medium">Gestión vía Servidor (Cloud Functions)</p>
+                        </div>
+                    </div>
+
+                    <!-- Modo Mantenimiento Card -->
+                    <div class="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-xl relative overflow-hidden">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 bg-amber-50 rounded-2xl flex items-center justify-center text-amber-500 text-2xl">
+                                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-xl text-gray-900">Modo Mantenimiento</h3>
+                                    <p class="text-[10px] text-gray-400 font-black uppercase tracking-widest mt-1">Control Global</p>
+                                </div>
+                            </div>
+                            <!-- Toggle Switch -->
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="maintenance-toggle" class="sr-only peer">
+                                <div class="w-14 h-7 bg-gray-200 peer-focus:outline-none rounded-[1rem] peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-amber-500"></div>
+                            </label>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4">
+                            Cuando está activado, la tienda pública se deshabilitará por completo y mostrará una página de mantenimiento a los clientes. El panel de administración seguirá accesible para ti en todo momento.
+                        </p>
+                        <div id="maintenance-status-badge" class="p-4 bg-gray-50 rounded-xl border border-gray-200 flex items-center gap-3">
+                            <div class="w-2.5 h-2.5 rounded-full bg-gray-300" id="maintenance-pulse"></div>
+                            <p class="text-xs text-gray-500 font-bold" id="maintenance-status-text">Cargando estado...</p>
+                        </div>
+                    </div>
+
+                    <!-- Google & Meta Ads Integration Card -->
+                    <div class="bg-white p-8 rounded-[2rem] border border-gray-100 shadow-xl relative overflow-hidden lg:col-span-2">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 bg-gradient-to-tr from-blue-500 to-green-500 rounded-2xl flex items-center justify-center text-white text-2xl">
+                                    <i class="fa-solid fa-rectangle-ad"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-xl text-gray-900">Integración de Google & Meta Ads</h3>
+                                    <p class="text-[10px] text-gray-400 font-black uppercase tracking-widest mt-1">Píxeles, Conversiones y Feeds de Catálogo</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest bg-blue-100 text-blue-600 border border-blue-200">
+                                MARKETING
+                            </span>
+                        </div>
+
+                        <!-- Form Inputs -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">Meta Pixel ID (Facebook)</label>
+                                <input type="text" id="marketing-pixel-id" placeholder="Ej: 123456789012345" class="w-full bg-slate-50 border border-gray-200 rounded-xl p-3 text-xs font-semibold outline-none text-brand-black focus:border-brand-orange focus:bg-white transition-all">
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">Google Analytics 4 (GA4) ID</label>
+                                <input type="text" id="marketing-ga-id" placeholder="Ej: G-XXXXXXXXXX" class="w-full bg-slate-50 border border-gray-200 rounded-xl p-3 text-xs font-semibold outline-none text-brand-black focus:border-brand-orange focus:bg-white transition-all">
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">Google Tag Manager (GTM) ID</label>
+                                <input type="text" id="marketing-gtm-id" placeholder="Ej: GTM-XXXXXXX" class="w-full bg-slate-50 border border-gray-200 rounded-xl p-3 text-xs font-semibold outline-none text-brand-black focus:border-brand-orange focus:bg-white transition-all">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">Google Ads Conversion ID</label>
+                                    <input type="text" id="marketing-ads-id" placeholder="Ej: AW-12345" class="w-full bg-slate-50 border border-gray-200 rounded-xl p-3 text-xs font-semibold outline-none text-brand-black focus:border-brand-orange focus:bg-white transition-all">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">Conversion Label</label>
+                                    <input type="text" id="marketing-ads-label" placeholder="Ej: AbC-dEf" class="w-full bg-slate-50 border border-gray-200 rounded-xl p-3 text-xs font-semibold outline-none text-brand-black focus:border-brand-orange focus:bg-white transition-all">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Catalog Feed Info and Rebuilding -->
+                        <div class="p-6 bg-slate-50 rounded-2xl border border-gray-200 space-y-4 mb-6">
+                            <h4 class="font-black text-xs uppercase tracking-wider text-brand-orange flex items-center gap-2">
+                                <i class="fa-solid fa-rss"></i> Feed de Productos para Google Merchant & Meta Catalog
+                            </h4>
+                            <p class="text-xs text-gray-500 font-medium leading-normal">
+                                Usa el siguiente enlace en Google Merchant Center o el Administrador de Ventas de Meta para importar tus productos automáticamente.
+                            </p>
+                            
+                            <div class="flex items-center gap-2">
+                                <input type="text" id="feed-url-display" readonly value="" class="flex-1 bg-white border border-gray-200 rounded-xl p-2.5 text-xs font-mono text-gray-600 outline-none">
+                                <button id="btn-copy-feed-url" class="bg-brand-black text-white px-4 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-brand-orange hover:text-brand-black transition">
+                                    Copiar
+                                </button>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2 border-t border-gray-200/60">
+                                <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">La caché del feed se actualiza automáticamente cada hora</span>
+                                <button id="btn-rebuild-feed" class="bg-white border border-gray-300 text-brand-black hover:border-brand-orange hover:text-brand-orange px-4 py-2 rounded-xl font-bold text-xs transition flex items-center gap-2">
+                                    <i class="fa-solid fa-arrows-rotate"></i> Reconstruir Caché del Feed
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Developer Settings (.env variables) Card -->
+                    <div id="developer-settings-container" class="hidden bg-white p-8 rounded-[2rem] border border-gray-100 shadow-xl relative overflow-hidden lg:col-span-2">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center text-brand-red text-2xl">
+                                    <i class="fa-solid fa-code"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-xl text-gray-900">Configuración de Desarrollador (.env / Backend)</h3>
+                                    <p class="text-[10px] text-gray-400 font-black uppercase tracking-widest mt-1">Sobrescribir variables de entorno de Cloud Functions</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest bg-red-100 text-brand-red border border-red-200">
+                                SÓLO DESARROLLADORES
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <!-- Mercado Pago -->
+                            <div class="p-6 bg-slate-50/50 rounded-2xl border border-gray-100 md:col-span-2">
+                                <h4 class="font-bold text-sm text-gray-900 mb-4 flex items-center gap-2"><i class="fa-solid fa-credit-card text-blue-500"></i> Mercado Pago</h4>
+                                <div>
+                                    <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">MP_ACCESS_TOKEN</label>
+                                    <input type="password" id="dev-mp-token" placeholder="AccessToken de producción de Mercado Pago" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-xs font-mono outline-none text-brand-black focus:border-brand-orange transition-all">
+                                </div>
+                            </div>
+
+                            <!-- ADDI -->
+                            <div class="p-6 bg-slate-50/50 rounded-2xl border border-gray-100">
+                                <h4 class="font-bold text-sm text-gray-900 mb-4 flex items-center gap-2"><i class="fa-solid fa-circle-dollar-to-slot text-green-500"></i> Crédito ADDI</h4>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">ADDI_CLIENT_ID</label>
+                                        <input type="text" id="dev-addi-id" placeholder="Client ID de ADDI" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-xs font-mono outline-none text-brand-black focus:border-brand-orange transition-all">
+                                    </div>
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">ADDI_CLIENT_SECRET</label>
+                                        <input type="password" id="dev-addi-secret" placeholder="Client Secret de ADDI" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-xs font-mono outline-none text-brand-black focus:border-brand-orange transition-all">
+                                    </div>
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">ADDI_ENV (Entorno)</label>
+                                        <select id="dev-addi-env" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-xs font-semibold outline-none text-brand-black focus:border-brand-orange transition-all">
+                                            <option value="sandbox">Sandbox (Pruebas)</option>
+                                            <option value="production">Production (Real)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sistecrédito -->
+                            <div class="p-6 bg-slate-50/50 rounded-2xl border border-gray-100">
+                                <h4 class="font-bold text-sm text-gray-900 mb-4 flex items-center gap-2"><i class="fa-solid fa-money-bill-wave text-emerald-500"></i> Sistecrédito</h4>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">SC_API_KEY</label>
+                                        <input type="text" id="dev-sc-api-key" placeholder="API Key" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-xs font-mono outline-none text-brand-black focus:border-brand-orange transition-all">
+                                    </div>
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">SC_APP_KEY</label>
+                                        <input type="text" id="dev-sc-app-key" placeholder="App Key" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-xs font-mono outline-none text-brand-black focus:border-brand-orange transition-all">
+                                    </div>
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">SC_APP_TOKEN</label>
+                                        <input type="password" id="dev-sc-app-token" placeholder="App Token" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-xs font-mono outline-none text-brand-black focus:border-brand-orange transition-all">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Servidor SMTP -->
+                            <div class="p-6 bg-slate-50/50 rounded-2xl border border-gray-100 md:col-span-2">
+                                <h4 class="font-bold text-sm text-gray-900 mb-4 flex items-center gap-2"><i class="fa-solid fa-envelope text-indigo-500"></i> SMTP (Correos Salientes)</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">SMTP_HOST</label>
+                                        <input type="text" id="dev-smtp-host" placeholder="mail.tuempresa.com" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-xs font-mono outline-none text-brand-black focus:border-brand-orange transition-all">
+                                    </div>
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">SMTP_PORT</label>
+                                        <input type="text" id="dev-smtp-port" placeholder="465" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-xs font-mono outline-none text-brand-black focus:border-brand-orange transition-all">
+                                    </div>
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">SMTP_EMAIL</label>
+                                        <input type="text" id="dev-smtp-email" placeholder="correo@tuempresa.com" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-xs font-mono outline-none text-brand-black focus:border-brand-orange transition-all">
+                                    </div>
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">SMTP_PASSWORD</label>
+                                        <input type="password" id="dev-smtp-password" placeholder="Contraseña de la cuenta de correo" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-xs font-mono outline-none text-brand-black focus:border-brand-orange transition-all">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- WhatsApp Cloud API -->
+                            <div class="p-6 bg-slate-50/50 rounded-2xl border border-gray-100 md:col-span-2">
+                                <h4 class="font-bold text-sm text-gray-900 mb-4 flex items-center gap-2"><i class="fa-solid fa-message text-green-500"></i> WhatsApp Cloud API</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">WHATSAPP_PHONE_ID</label>
+                                        <input type="text" id="dev-wa-phone-id" placeholder="ID del teléfono Meta" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-xs font-mono outline-none text-brand-black focus:border-brand-orange transition-all">
+                                    </div>
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">WHATSAPP_VERIFY_TOKEN</label>
+                                        <input type="text" id="dev-wa-verify-token" placeholder="Token de verificación webhook" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-xs font-mono outline-none text-brand-black focus:border-brand-orange transition-all">
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">WHATSAPP_API_TOKEN</label>
+                                        <input type="password" id="dev-wa-api-token" placeholder="Token de acceso permanente de Meta Developer" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-xs font-mono outline-none text-brand-black focus:border-brand-orange transition-all">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- MercadoLibre Integración -->
+                            <div class="p-6 bg-slate-50/50 rounded-2xl border border-gray-100 md:col-span-2">
+                                <h4 class="font-bold text-sm text-gray-900 mb-4 flex items-center gap-2"><i class="fa-solid fa-store text-yellow-500"></i> MercadoLibre API Integración</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">ML_APP_ID (Tienda 1 - Principal)</label>
+                                        <input type="text" id="dev-ml-id" placeholder="App ID Tienda 1" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-xs font-mono outline-none text-brand-black focus:border-brand-orange transition-all">
+                                    </div>
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">ML_CLIENT_SECRET (Tienda 1 - Principal)</label>
+                                        <input type="password" id="dev-ml-secret" placeholder="Client Secret Tienda 1" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-xs font-mono outline-none text-brand-black focus:border-brand-orange transition-all">
+                                    </div>
+                                    <div class="md:col-span-2 border-t border-gray-200/50 my-2"></div>
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">ML_APP_ID_2 (Tienda 2)</label>
+                                        <input type="text" id="dev-ml-id-2" placeholder="App ID Tienda 2" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-xs font-mono outline-none text-brand-black focus:border-brand-orange transition-all">
+                                    </div>
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">ML_CLIENT_SECRET_2 (Tienda 2)</label>
+                                        <input type="password" id="dev-ml-secret-2" placeholder="Client Secret Tienda 2" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-xs font-mono outline-none text-brand-black focus:border-brand-orange transition-all">
+                                    </div>
+                                    <div class="md:col-span-2 border-t border-gray-200/50 my-2"></div>
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">ML_APP_ID_3 (Tienda 3)</label>
+                                        <input type="text" id="dev-ml-id-3" placeholder="App ID Tienda 3" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-xs font-mono outline-none text-brand-black focus:border-brand-orange transition-all">
+                                    </div>
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-2">ML_CLIENT_SECRET_3 (Tienda 3)</label>
+                                        <input type="password" id="dev-ml-secret-3" placeholder="Client Secret Tienda 3" class="w-full bg-white border border-gray-200 rounded-xl p-3 text-xs font-mono outline-none text-brand-black focus:border-brand-orange transition-all">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Save Button -->
+                        <div class="flex justify-end">
+                            <button id="btn-save-developer" class="bg-brand-black text-white px-8 py-3.5 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-brand-orange hover:text-brand-black transition shadow-lg flex items-center gap-2">
+                                <i class="fa-solid fa-shield-halved"></i> Guardar Variables Backend
+                            </button>
+                        </div>
+                    </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module">
+        import { auth, onAuthStateChanged, db, doc, setDoc, onSnapshot, getDoc } from '../js/firebase-init.js';
+        import { loadAdminSidebar } from '../js/admin/admin-ui.js';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAdminSidebar();
+            initMaintenanceSettings();
+            initMarketingSettings();
+        });
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = '/auth/login.html';
+                return;
+            }
+            
+            // Check if user is developer and show developer settings
+            try {
+                const userDoc = await getDoc(doc(db, "users", user.uid));
+                if (userDoc.exists() && userDoc.data().role === 'developer') {
+                    const devContainer = document.getElementById('developer-settings-container');
+                    if (devContainer) {
+                        devContainer.classList.remove('hidden');
+                        initDeveloperSettings();
+                    }
+                }
+            } catch (e) {
+                console.error("Error al validar rol de desarrollador:", e);
+            }
+        });
+
+        function initMaintenanceSettings() {
+            const toggle = document.getElementById('maintenance-toggle');
+            const pulse = document.getElementById('maintenance-pulse');
+            const statusText = document.getElementById('maintenance-status-text');
+            const configRef = doc(db, "config", "system");
+
+            // Escuchar cambios en tiempo real
+            onSnapshot(configRef, (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    const active = data.maintenanceMode || false;
+                    toggle.checked = active;
+
+                    if (active) {
+                        pulse.className = "w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse";
+                        statusText.innerText = "Modo Mantenimiento: ACTIVO (Acceso público bloqueado)";
+                        statusText.className = "text-xs text-amber-600 font-bold";
+                    } else {
+                        pulse.className = "w-2.5 h-2.5 rounded-full bg-green-500";
+                        statusText.innerText = "Modo Mantenimiento: INACTIVO (Tienda pública operativa)";
+                        statusText.className = "text-xs text-green-600 font-bold";
+                    }
+                } else {
+                    // Si el documento no existe en absoluto (base de datos limpia), inicializamos inactivo
+                    toggle.checked = false;
+                    pulse.className = "w-2.5 h-2.5 rounded-full bg-green-500";
+                    statusText.innerText = "Modo Mantenimiento: INACTIVO (Configuración inicial lista)";
+                    statusText.className = "text-xs text-green-600 font-bold";
+                }
+            }, (error) => {
+                console.error("Error al leer configuración:", error);
+                statusText.innerText = "Error de red o permisos para leer la configuración.";
+            });
+
+            // Guardar cambios al activar/desactivar (creando el documento si no existe)
+            toggle.addEventListener('change', async () => {
+                const active = toggle.checked;
+                try {
+                    statusText.innerText = "Guardando en Firestore...";
+                    await setDoc(configRef, {
+                        maintenanceMode: active,
+                        maintenanceUpdatedAt: new Date(),
+                        maintenanceUpdatedBy: auth.currentUser ? auth.currentUser.email : 'system'
+                    }, { merge: true });
+                    showNotification(active ? "Modo mantenimiento ACTIVADO" : "Modo mantenimiento DESACTIVADO", active ? "warning" : "success");
+                } catch (error) {
+                    console.error("Error al actualizar mantenimiento:", error);
+                    showNotification("Error al guardar cambios", "error");
+                    toggle.checked = !active; // Revertir
+                }
+            });
+        }
+
+        async function initMarketingSettings() {
+            // Set default Feed URL based on current host
+            const host = window.location.origin;
+            const feedUrlDisplay = document.getElementById('feed-url-display');
+            const feedUrl = `${host}/serve_feed.php`;
+            feedUrlDisplay.value = feedUrl;
+
+            // Copy feed url handler
+            document.getElementById('btn-copy-feed-url').addEventListener('click', () => {
+                feedUrlDisplay.select();
+                document.execCommand('copy');
+                showNotification("Enlace del feed copiado al portapapeles", "success");
+            });
+
+            // Rebuild feed handler
+            const btnRebuild = document.getElementById('btn-rebuild-feed');
+            btnRebuild.addEventListener('click', async () => {
+                btnRebuild.disabled = true;
+                const originalHtml = btnRebuild.innerHTML;
+                btnRebuild.innerHTML = '<i class="fa-solid fa-arrows-rotate fa-spin"></i> Reconstruyendo...';
+                try {
+                    const res = await fetch(`${feedUrl}?rebuild=true`);
+                    if (res.ok) {
+                        showNotification("Caché del feed reconstruida con éxito", "success");
+                    } else {
+                        throw new Error(`HTTP error! status: ${res.status}`);
+                    }
+                } catch (e) {
+                    console.error("Error al reconstruir feed:", e);
+                    showNotification("Error al reconstruir la caché del feed", "error");
+                } finally {
+                    btnRebuild.disabled = false;
+                    btnRebuild.innerHTML = originalHtml;
+                }
+            });
+
+            // Firestore integration
+            const configRef = doc(db, "config", "analytics");
+            const inputPixel = document.getElementById('marketing-pixel-id');
+            const inputGa = document.getElementById('marketing-ga-id');
+            const inputGtm = document.getElementById('marketing-gtm-id');
+            const inputAdsId = document.getElementById('marketing-ads-id');
+            const inputAdsLabel = document.getElementById('marketing-ads-label');
+            const btnSave = document.getElementById('btn-save-marketing');
+
+            // Escuchar cambios en tiempo real
+            onSnapshot(configRef, (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    inputPixel.value = data.pixelId || '';
+                    inputGa.value = data.gaId || '';
+                    inputGtm.value = data.gtmId || '';
+                    inputAdsId.value = data.googleAdsId || '';
+                    inputAdsLabel.value = data.googleAdsLabel || '';
+                }
+            }, (error) => {
+                console.error("Error al leer configuración de marketing:", error);
+            });
+
+            // Guardar cambios al hacer clic
+            btnSave.addEventListener('click', async () => {
+                btnSave.disabled = true;
+                const originalText = btnSave.innerHTML;
+                btnSave.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Guardando...';
+                
+                try {
+                    await setDoc(configRef, {
+                        pixelId: inputPixel.value.trim(),
+                        gaId: inputGa.value.trim(),
+                        gtmId: inputGtm.value.trim(),
+                        googleAdsId: inputAdsId.value.trim(),
+                        googleAdsLabel: inputAdsLabel.value.trim(),
+                        marketingUpdatedAt: new Date(),
+                        marketingUpdatedBy: auth.currentUser ? auth.currentUser.email : 'system'
+                    }, { merge: true });
+                    
+                    showNotification("Integración de Ads guardada con éxito", "success");
+                } catch (error) {
+                    console.error("Error al guardar configuración de marketing:", error);
+                    showNotification("Error al guardar la configuración", "error");
+                } finally {
+                    btnSave.disabled = false;
+                    btnSave.innerHTML = originalText;
+                }
+            });
+        }
+
+        function initDeveloperSettings() {
+            const configRef = doc(db, "config", "developer");
+            const inputs = {
+                mpToken: document.getElementById('dev-mp-token'),
+                addiId: document.getElementById('dev-addi-id'),
+                addiSecret: document.getElementById('dev-addi-secret'),
+                addiEnv: document.getElementById('dev-addi-env'),
+                scApiKey: document.getElementById('dev-sc-api-key'),
+                scAppKey: document.getElementById('dev-sc-app-key'),
+                scAppToken: document.getElementById('dev-sc-app-token'),
+                smtpHost: document.getElementById('dev-smtp-host'),
+                smtpPort: document.getElementById('dev-smtp-port'),
+                smtpEmail: document.getElementById('dev-smtp-email'),
+                smtpPassword: document.getElementById('dev-smtp-password'),
+                waPhoneId: document.getElementById('dev-wa-phone-id'),
+                waVerifyToken: document.getElementById('dev-wa-verify-token'),
+                waApiToken: document.getElementById('dev-wa-api-token'),
+                mlId: document.getElementById('dev-ml-id'),
+                mlSecret: document.getElementById('dev-ml-secret'),
+                mlId2: document.getElementById('dev-ml-id-2'),
+                mlSecret2: document.getElementById('dev-ml-secret-2'),
+                mlId3: document.getElementById('dev-ml-id-3'),
+                mlSecret3: document.getElementById('dev-ml-secret-3')
+            };
+            const btnSave = document.getElementById('btn-save-developer');
+
+            // Leer valores de Firestore
+            onSnapshot(configRef, (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    inputs.mpToken.value = data.MP_ACCESS_TOKEN || '';
+                    inputs.addiId.value = data.ADDI_CLIENT_ID || '';
+                    inputs.addiSecret.value = data.ADDI_CLIENT_SECRET || '';
+                    inputs.addiEnv.value = data.ADDI_ENV || 'sandbox';
+                    inputs.scApiKey.value = data.SC_API_KEY || '';
+                    inputs.scAppKey.value = data.SC_APP_KEY || '';
+                    inputs.scAppToken.value = data.SC_APP_TOKEN || '';
+                    inputs.smtpHost.value = data.SMTP_HOST || '';
+                    inputs.smtpPort.value = data.SMTP_PORT || '';
+                    inputs.smtpEmail.value = data.SMTP_EMAIL || '';
+                    inputs.smtpPassword.value = data.SMTP_PASSWORD || '';
+                    inputs.waPhoneId.value = data.WHATSAPP_PHONE_ID || '';
+                    inputs.waVerifyToken.value = data.WHATSAPP_VERIFY_TOKEN || '';
+                    inputs.waApiToken.value = data.WHATSAPP_API_TOKEN || '';
+                    inputs.mlId.value = data.ML_APP_ID || '';
+                    inputs.mlSecret.value = data.ML_CLIENT_SECRET || '';
+                    inputs.mlId2.value = data.ML_APP_ID_2 || '';
+                    inputs.mlSecret2.value = data.ML_CLIENT_SECRET_2 || '';
+                    inputs.mlId3.value = data.ML_APP_ID_3 || '';
+                    inputs.mlSecret3.value = data.ML_CLIENT_SECRET_3 || '';
+                }
+            }, (error) => {
+                console.error("Error al cargar config de desarrollador:", error);
+            });
+
+            // Guardar cambios al presionar botón
+            btnSave.addEventListener('click', async () => {
+                btnSave.disabled = true;
+                const originalText = btnSave.innerHTML;
+                btnSave.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Guardando en Servidor...';
+
+                try {
+                    await setDoc(configRef, {
+                        MP_ACCESS_TOKEN: inputs.mpToken.value.trim(),
+                        ADDI_CLIENT_ID: inputs.addiId.value.trim(),
+                        ADDI_CLIENT_SECRET: inputs.addiSecret.value.trim(),
+                        ADDI_ENV: inputs.addiEnv.value,
+                        SC_API_KEY: inputs.scApiKey.value.trim(),
+                        SC_APP_KEY: inputs.scAppKey.value.trim(),
+                        SC_APP_TOKEN: inputs.scAppToken.value.trim(),
+                        SMTP_HOST: inputs.smtpHost.value.trim(),
+                        SMTP_PORT: inputs.smtpPort.value.trim(),
+                        SMTP_EMAIL: inputs.smtpEmail.value.trim(),
+                        SMTP_PASSWORD: inputs.smtpPassword.value.trim(),
+                        WHATSAPP_PHONE_ID: inputs.waPhoneId.value.trim(),
+                        WHATSAPP_VERIFY_TOKEN: inputs.waVerifyToken.value.trim(),
+                        WHATSAPP_API_TOKEN: inputs.waApiToken.value.trim(),
+                        ML_APP_ID: inputs.mlId.value.trim(),
+                        ML_CLIENT_SECRET: inputs.mlSecret.value.trim(),
+                        ML_APP_ID_2: inputs.mlId2.value.trim(),
+                        ML_CLIENT_SECRET_2: inputs.mlSecret2.value.trim(),
+                        ML_APP_ID_3: inputs.mlId3.value.trim(),
+                        ML_CLIENT_SECRET_3: inputs.mlSecret3.value.trim(),
+                        developerUpdatedAt: new Date(),
+                        developerUpdatedBy: auth.currentUser ? auth.currentUser.email : 'system'
+                    }, { merge: true });
+
+                    showNotification("Variables de entorno del backend guardadas con éxito", "success");
+                } catch (error) {
+                    console.error("Error al guardar config de desarrollador:", error);
+                    showNotification("Error de permisos al guardar configuración de backend", "error");
+                } finally {
+                    btnSave.disabled = false;
+                    btnSave.innerHTML = originalText;
+                }
+            });
+        }
+
+        function showNotification(message, type) {
+            let container = document.getElementById('toast-container');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'toast-container';
+                container.className = 'fixed bottom-5 right-5 z-[9999] flex flex-col gap-3';
+                document.body.appendChild(container);
+            }
+
+            const toast = document.createElement('div');
+            let bgClass = "bg-green-600";
+            let icon = "fa-check-circle";
+            if (type === "warning") {
+                bgClass = "bg-amber-600";
+                icon = "fa-exclamation-triangle";
+            } else if (type === "error") {
+                bgClass = "bg-red-600";
+                icon = "fa-times-circle";
+            }
+
+            toast.className = `flex items-center gap-3 text-white px-5 py-4 rounded-2xl shadow-2xl transition-all duration-300 transform translate-y-5 opacity-0 ${bgClass}`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icon} text-lg animate-bounce"></i>
+                <span class="font-bold text-sm">${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-5', 'opacity-0');
+            }, 50);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-5', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+    <script type="module" src="../js/admin/admin-guard.js"></script>
+</body>
+</html>

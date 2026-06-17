@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="NombreEmpresa">
+
+    <link rel="preload" href="css/styles.css" as="style">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <link rel="preconnect" href="https://firebasestorage.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+    <link rel="apple-touch-startup-image" href="/img/icons/icon-512x512.webp">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#F05A28">
+    <link rel="apple-touch-icon" href="/img/icons/icon-192x192.webp">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NombreEmpresa | Tienda de Tecnología en Medellín</title>
+    <meta name="description" content="NombreEmpresa es tu tienda de tecnología de confianza en Medellín. Encuentra celulares, audífonos, smartwatches y gadgets con garantía y envíos express el mismo día.">
+
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .mask-fade {
+            -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+        }
+
+        @media (max-width: 767px) {
+            #main-hero-banner {
+                height: 380px; /* Fallback height for mobile browsers that do not support aspect-ratio */
+            }
+            @supports (aspect-ratio: 4/5) {
+                #main-hero-banner {
+                    aspect-ratio: 4/5;
+                    height: auto;
+                }
+            }
+        }
+    </style>
+
+    <link rel="modulepreload" href="js/shop/app.js">
+    <link rel="modulepreload" href="js/firebase-init.js">
+    <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js">
+    <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js">
+    <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "NombreEmpresa",
+      "image": "https://tuempresa.com/img/icons/icon-512x512.webp",
+      "@id": "https://tuempresa.com/#store",
+      "url": "https://tuempresa.com",
+      "telephone": "+573000000000",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "El Poblado / Centro",
+        "addressLocality": "Medellín",
+        "addressRegion": "Antioquia",
+        "postalCode": "050021",
+        "addressCountry": "CO"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 6.2442,
+        "longitude": -75.5812
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "09:00",
+        "closes": "19:00"
+      },
+      "sameAs": [
+        "https://www.instagram.com/NombreEmpresa"
+      ]
+    }
+    </script>
+</head>
+
+<body class="bg-white text-brand-black font-sans flex flex-col min-h-screen">
+
+    <div id="header-placeholder"></div>
+
+    <main class="flex-grow w-full flex flex-col pb-0 pt-2 md:pt-4">
+        <h1 class="sr-only">NombreEmpresa | Tienda de Tecnología en Medellín - Celulares, Audífonos y Gadgets</h1>
+
+        <section class="container mx-auto px-4 mb-4 relative">
+            <div id="main-hero-banner" class="w-full md:aspect-auto md:h-[400px] rounded-[2rem] overflow-hidden relative bg-brand-black shadow-[0_10px_30px_rgba(0,0,0,0.1)]">
+                <div class="absolute inset-0 flex items-center justify-center"><i class="fa-solid fa-circle-notch fa-spin text-brand-orange text-3xl"></i></div>
+            </div>
+        </section>
+
+        <section class="container mx-auto mb-6 relative">
+            <button onclick="window.scrollCarousel('triple-promo-grid', -window.innerWidth)" class="absolute left-6 top-1/2 -translate-y-1/2 z-20 w-8 h-8 bg-white/80 backdrop-blur-md border border-gray-200 rounded-full shadow-lg flex items-center justify-center text-brand-black active:scale-90 transition-all md:hidden">
+                <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <div class="overflow-hidden px-4 md:px-0">
+                <div id="triple-promo-grid" class="flex md:grid md:grid-cols-3 gap-4 md:gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2 md:pb-0">
+                    <div class="w-full md:w-auto shrink-0 snap-center h-40 bg-orange-100 rounded-[1.5rem] animate-pulse"></div>
+                    <div class="w-full md:w-auto shrink-0 snap-center h-40 bg-orange-50 rounded-[1.5rem] animate-pulse"></div>
+                    <div class="w-full md:w-auto shrink-0 snap-center h-40 bg-gray-900 rounded-[1.5rem] animate-pulse"></div>
+                </div>
+            </div>
+            <button onclick="window.scrollCarousel('triple-promo-grid', window.innerWidth)" class="absolute right-6 top-1/2 -translate-y-1/2 z-20 w-8 h-8 bg-white/80 backdrop-blur-md border border-gray-200 rounded-full shadow-lg flex items-center justify-center text-brand-black active:scale-90 transition-all md:hidden">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+        </section>
+
+        <section class="container mx-auto my-6 overflow-hidden">
+            <div class="flex md:grid md:grid-cols-4 gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory px-4 pb-2">
+                <div class="w-[75vw] sm:w-[45vw] md:w-auto shrink-0 snap-center bg-white border border-gray-100 rounded-[1.5rem] p-4 flex items-center gap-4 shadow-sm hover:shadow-md hover:border-brand-orange/30 transition group">
+                    <div class="w-12 h-12 rounded-full bg-orange-50 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform"><i class="fa-solid fa-truck-fast text-xl text-brand-orange"></i></div>
+                    <div><h4 class="font-black text-sm text-brand-black leading-tight">Envío Seguro</h4><p class="text-[10px] text-gray-500 font-medium">A toda Colombia</p></div>
+                </div>
+                <div class="w-[75vw] sm:w-[45vw] md:w-auto shrink-0 snap-center bg-white border border-gray-100 rounded-[1.5rem] p-4 flex items-center gap-4 shadow-sm hover:shadow-md hover:border-brand-orange/30 transition group">
+                    <div class="w-12 h-12 rounded-full bg-green-50 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform"><i class="fa-solid fa-hand-holding-dollar text-xl text-green-500"></i></div>
+                    <div><h4 class="font-black text-sm text-brand-black leading-tight">Contra Entrega</h4><p class="text-[10px] text-gray-500 font-medium">Paga al recibir</p></div>
+                </div>
+                <div class="w-[75vw] sm:w-[45vw] md:w-auto shrink-0 snap-center bg-white border border-gray-100 rounded-[1.5rem] p-4 flex items-center gap-4 shadow-sm hover:shadow-md hover:border-brand-orange/30 transition group">
+                    <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform"><i class="fa-solid fa-headset text-xl text-blue-500"></i></div>
+                    <div><h4 class="font-black text-sm text-brand-black leading-tight">Soporte 24/7</h4><p class="text-[10px] text-gray-500 font-medium">Atención directa</p></div>
+                </div>
+                <div class="w-[75vw] sm:w-[45vw] md:w-auto shrink-0 snap-center bg-white border border-gray-100 rounded-[1.5rem] p-4 flex items-center gap-4 shadow-sm hover:shadow-md hover:border-brand-orange/30 transition group">
+                    <div class="w-12 h-12 rounded-full bg-purple-50 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform"><i class="fa-regular fa-credit-card text-xl text-purple-500"></i></div>
+                    <div><h4 class="font-black text-sm text-brand-black leading-tight">Pago Seguro</h4><p class="text-[10px] text-gray-500 font-medium">Múltiples métodos</p></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="w-full bg-gray-50 py-10 border-y border-gray-200 mb-8">
+            <section class="container mx-auto px-4 pb-2">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-brand-black">Comprar por Categorías</h2>
+                    <a href="/categories.html" class="text-sm font-bold flex items-center gap-2 hover:text-brand-orange transition">
+                        Ver Todo <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="relative group/cat">
+                    <button onclick="window.scrollCarousel('categories-track', -300)" class="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white border border-gray-100 rounded-full shadow-lg flex items-center justify-center text-brand-black hover:text-brand-orange transition-all opacity-0 group-hover/cat:opacity-100 -translate-x-4 hidden md:flex"><i class="fa-solid fa-chevron-left"></i></button>
+                    <div class="relative w-full overflow-hidden mask-fade py-2">
+                        <div id="categories-track" class="flex gap-4 overflow-x-auto no-scrollbar items-center">
+                            <div class="bg-white rounded-xl h-36 w-40 shrink-0 animate-pulse border border-gray-100 shadow-sm"></div>
+                            <div class="bg-white rounded-xl h-36 w-40 shrink-0 animate-pulse border border-gray-100 shadow-sm"></div>
+                            <div class="bg-white rounded-xl h-36 w-40 shrink-0 animate-pulse border border-gray-100 shadow-sm"></div>
+                        </div>
+                    </div>
+                    <button onclick="window.scrollCarousel('categories-track', 300)" class="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white border border-gray-100 rounded-full shadow-lg flex items-center justify-center text-brand-black hover:text-brand-orange transition-all opacity-0 group-hover/cat:opacity-100 translate-x-4 hidden md:flex"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </section>
+
+            <section class="container mx-auto px-4 pt-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-brand-black">Nuevos Productos</h2>
+                    <a href="/shop/catalog.html" class="text-sm font-bold flex items-center gap-2 hover:text-brand-orange transition">
+                        Ver Todo <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="relative group/feat mt-4">
+                    <button onclick="window.scrollCarousel('featured-track', -300)" class="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white border border-gray-100 rounded-full shadow-lg flex items-center justify-center text-brand-black hover:text-brand-orange transition-all opacity-0 group-hover/feat:opacity-100 -translate-x-4 hidden md:flex"><i class="fa-solid fa-chevron-left"></i></button>
+                    <div class="relative w-full overflow-hidden mask-fade py-4 px-2">
+                        <div id="featured-track" class="flex gap-4 overflow-x-auto no-scrollbar items-stretch">
+                            <div class="w-64 shrink-0 p-5 border border-gray-200 h-[280px] animate-pulse bg-white rounded-2xl shadow-sm"><div class="bg-gray-100 h-32 mb-4"></div></div>
+                            <div class="w-64 shrink-0 p-5 border border-gray-200 h-[280px] animate-pulse bg-white rounded-2xl shadow-sm"><div class="bg-gray-100 h-32 mb-4"></div></div>
+                        </div>
+                    </div>
+                    <button onclick="window.scrollCarousel('featured-track', 300)" class="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white border border-gray-100 rounded-full shadow-lg flex items-center justify-center text-brand-black hover:text-brand-orange transition-all opacity-0 group-hover/feat:opacity-100 translate-x-4 hidden md:flex"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </section>
+        </div>
+
+        <section id="big-promo-random-section" class="container mx-auto px-4 mb-8">
+            <div class="w-full h-[450px] bg-slate-100 animate-pulse rounded-[2.5rem]"></div>
+        </section>
+
+        <section class="container mx-auto px-4 mb-8">
+            <div class="flex flex-col lg:flex-row items-stretch gap-6 lg:gap-8">
+                <div class="lg:w-1/4 border border-brand-orange/30 bg-orange-50/30 rounded-2xl p-5 relative flex flex-col shadow-sm">
+                    <div class="flex justify-between items-center mb-6 border-b border-brand-orange/20 pb-3 shrink-0">
+                        <h3 class="font-black uppercase tracking-tight text-lg text-brand-orange"><i class="fa-solid fa-bolt mr-1"></i> Ofertas Flash</h3>
+                    </div>
+                    <div id="promo-track" class="flex-1 flex flex-col">
+                        <div class="flex items-center justify-center h-full"><i class="fa-solid fa-circle-notch fa-spin text-brand-orange text-2xl animate-pulse"></i></div>
+                    </div>
+                </div>
+                <div class="lg:w-3/4 flex flex-col">
+                    <div class="flex justify-between items-center mb-6 border-b border-gray-200 pb-3 shrink-0">
+                        <h3 id="section-title" class="font-bold text-lg uppercase tracking-tight">Los Más <span class="text-gray-400">Vendidos</span></h3>
+                        <a href="/shop/catalog.html" class="text-[10px] font-black uppercase tracking-widest flex items-center gap-2 hover:text-brand-orange transition">Ver Todo <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div id="dynamic-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 flex-1">
+                        <div class="border border-gray-100 rounded-xl p-3 h-32 animate-pulse bg-gray-50/50"></div>
+                        <div class="border border-gray-100 rounded-xl p-3 h-32 animate-pulse bg-gray-50/50"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="w-full bg-slate-50 py-12 border-y border-gray-200 mb-8">
+            <section class="container mx-auto px-4 relative">
+                <div class="flex justify-between items-center mb-6 border-b border-gray-200 pb-3">
+                    <h2 class="text-xl font-bold uppercase tracking-tight text-brand-black">Explora por <span class="text-gray-400">Categoría</span></h2>
+                    <a href="/categories.html" class="text-[10px] font-black uppercase tracking-widest flex items-center gap-2 hover:text-brand-orange transition">Ver Todas <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="flex flex-col lg:flex-row gap-6 lg:gap-8 items-stretch w-full">
+                    <div class="w-full lg:w-1/4 shrink-0 lg:sticky lg:top-[100px] z-10 flex flex-col">
+                        <div class="bg-white p-2 md:p-3 rounded-2xl border border-gray-100 shadow-sm relative group/explorecats flex flex-row lg:flex-col h-full justify-center">
+                            <button onclick="window.scrollCarousel('explore-categories-list', -150, true)" class="hidden lg:flex absolute top-0 left-1/2 -translate-x-1/2 -translate-y-4 z-20 w-8 h-8 bg-white border border-gray-100 rounded-full shadow-md items-center justify-center text-gray-500 hover:text-brand-orange opacity-0 group-hover/explorecats:opacity-100 transition-all active:scale-95"><i class="fa-solid fa-chevron-up text-[10px]"></i></button>
+                            <button onclick="window.scrollCarousel('explore-categories-list', -150, false)" class="flex lg:hidden absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 z-20 w-8 h-8 bg-white border border-gray-100 rounded-full shadow-md items-center justify-center text-gray-500 hover:text-brand-orange opacity-0 group-hover/explorecats:opacity-100 transition-all active:scale-95"><i class="fa-solid fa-chevron-left text-[10px]"></i></button>
+                            <div id="explore-categories-list" class="flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-x-hidden lg:overflow-y-auto no-scrollbar w-full lg:max-h-[330px] relative scroll-smooth py-1">
+                                <div class="h-11 bg-gray-50 rounded-xl animate-pulse w-32 lg:w-full shrink-0"></div>
+                            </div>
+                            <button onclick="window.scrollCarousel('explore-categories-list', 150, true)" class="hidden lg:flex absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-4 z-20 w-8 h-8 bg-white border border-gray-100 rounded-full shadow-md items-center justify-center text-gray-500 hover:text-brand-orange opacity-0 group-hover/explorecats:opacity-100 transition-all active:scale-95"><i class="fa-solid fa-chevron-down text-[10px]"></i></button>
+                            <button onclick="window.scrollCarousel('explore-categories-list', 150, false)" class="flex lg:hidden absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 z-20 w-8 h-8 bg-white border border-gray-100 rounded-full shadow-md items-center justify-center text-gray-500 hover:text-brand-orange opacity-0 group-hover/explorecats:opacity-100 transition-all active:scale-95"><i class="fa-solid fa-chevron-right text-[10px]"></i></button>
+                        </div>
+                    </div>
+                    <div class="flex flex-col lg:flex-row gap-6 items-stretch w-full">
+                        <div id="explore-products-grid" class="relative w-full flex-grow group/explorecontainer">
+                            <div class="p-4 border-b lg:border-b-0 lg:border-r border-gray-100 h-[280px] animate-pulse"><div class="bg-gray-100 h-32 mb-4 rounded-lg"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="container mx-auto px-4 mb-8 relative group/brands">
+            <div class="flex justify-between items-center mb-6 border-b border-gray-200 pb-3">
+                <h2 class="text-xl font-bold uppercase tracking-tight text-brand-black">Nuestras <span class="text-brand-orange">Marcas</span></h2>
+                <a href="/brands.html" class="text-[10px] font-black uppercase tracking-widest flex items-center gap-2 hover:text-brand-orange transition">Ver Todas <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <button onclick="window.scrollCarousel('brands-track-container', -300)" class="absolute left-0 top-[60%] z-20 w-10 h-10 bg-white border border-gray-100 rounded-full shadow-lg flex items-center justify-center text-brand-black hover:text-brand-orange transition-all opacity-0 group-hover/brands:opacity-100 -translate-x-4 hidden md:flex"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="relative w-full overflow-hidden mask-fade">
+                <div id="brands-track-container" class="flex gap-4 overflow-x-auto no-scrollbar py-4 items-center">
+                    <div class="bg-gray-50 border border-gray-100 rounded-2xl h-24 w-36 shrink-0 animate-pulse"></div>
+                </div>
+            </div>
+            <button onclick="window.scrollCarousel('brands-track-container', 300)" class="absolute right-0 top-[60%] z-20 w-10 h-10 bg-white border border-gray-100 rounded-full shadow-lg flex items-center justify-center text-brand-black hover:text-brand-orange transition-all opacity-0 group-hover/brands:opacity-100 translate-x-4 hidden md:flex"><i class="fa-solid fa-chevron-right"></i></button>
+        </section>
+
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script type="module">
+        import { loadGlobalHeader, loadGlobalFooter } from '/js/global-components.js';        
+        
+        // Ejecución síncrona encadenada para garantizar orden de renderizado
+        (async () => {
+            await loadGlobalHeader();
+            await loadGlobalFooter();
+        })();
+    </script>
+    <script type="module" src="/js/shop/app.js"></script>
+</body>
+</html>

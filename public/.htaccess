@@ -1,0 +1,162 @@
+# ----------------------------------------------------------------------
+# 0. CONFIGURACIÓN DEL SERVIDOR Y SEGURIDAD BASE
+# ----------------------------------------------------------------------
+Options -MultiViews -Indexes
+
+# ----------------------------------------------------------------------
+# 1. EJECUTAR PHP DENTRO DE ARCHIVOS HTML (Desactivado por seguridad)
+# ----------------------------------------------------------------------
+# Los archivos HTML estáticos ya no requieren ejecución PHP directa.
+
+
+# ----------------------------------------------------------------------
+# 2. PÁGINAS DE ERROR PERSONALIZADAS
+# ----------------------------------------------------------------------
+ErrorDocument 404 /404.html
+
+# ----------------------------------------------------------------------
+# 3. MOTOR DE REESCRITURA (RUTAS, DOMINIOS Y SEGURIDAD)
+# ----------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # ======================================================================
+    # REGLA 1: FORZAR HTTPS Y QUITAR "www"
+    # ======================================================================
+    RewriteCond %{HTTPS} off [OR]
+    RewriteCond %{HTTP_HOST} ^www\. [NC]
+    RewriteRule ^(.*)$ https://tuempresa.com/$1 [L,R=301]
+
+    # ======================================================================
+    # REGLA 2: INYECCIÓN DINÁMICA DE PRODUCTOS (SEO & BOTS)
+    # ======================================================================
+    RewriteCond %{REQUEST_URI} ^/shop/product\.html$ [NC]
+    RewriteCond %{QUERY_STRING} id=([a-zA-Z0-9_-]+)
+    RewriteRule ^(.*)$ serve_product_meta.php?id=%1 [L]
+    
+    # ======================================================================
+    # REGLA 3: LIMPIEZA Y REDIRECCIONES MENORES
+    # ======================================================================
+    # Quitar /index.html de la URL de inicio
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.html\ HTTP/
+    RewriteRule ^index\.html$ / [R=301,L]
+
+    # REESCRITURA DE SITEMAP Y GOOGLE FEED
+    RewriteRule ^sitemap\.xml$ /serve_sitemap.php [L]
+    RewriteRule ^google-feed\.xml$ /serve_feed.php [L]
+
+    # Ocultar extensión .html
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.html -f
+    RewriteRule ^([^\.]+)$ $1.html [NC,L]
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 4. COMPRESIÓN GZIP / DEFLATE
+# ----------------------------------------------------------------------
+<IfModule mod_deflate.c>
+    SetOutputFilter DEFLATE
+    <IfModule mod_setenvif.c>
+        <IfModule mod_headers.c>
+            SetEnvIfNoCase ^(Accept-EncodXng|X-cept-Encoding|X{15}|~{15}|-{15})$ ^((gzip|deflate)\s*,?\s*)+|[X~-]{4,13}$ HAVE_Accept-Encoding
+            RequestHeader append Accept-Encoding "gzip,deflate" env=HAVE_Accept-Encoding
+            SetEnvIfNoCase Request_URI \.(?:gif|jpe?g|png|rar|zip|exe|flv|mov|wma|mp3|avi|swf|mp?g|mp4|webm|webp|pdf)$ no-gzip dont-vary
+        </IfModule>
+    </IfModule>
+    <IfModule mod_filter.c>
+        AddOutputFilterByType DEFLATE application/atom+xml application/javascript application/json application/rss+xml application/vnd.ms-fontobject application/x-font-ttf application/xhtml+xml application/xml font/opentype image/svg+xml image/x-icon text/css text/html text/plain text/x-component text/xml
+    </IfModule>
+    <IfModule mod_headers.c>
+        Header append Vary: Accept-Encoding
+    </IfModule>
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 5. CACHÉ DEL NAVEGADOR
+# ----------------------------------------------------------------------
+<IfModule mod_expires.c>
+    ExpiresActive on
+    ExpiresDefault                              "access plus 1 month"
+    
+    # HTML y Datos dinámicos
+    ExpiresByType text/html                     "access plus 0 seconds"
+    ExpiresByType text/xml                      "access plus 0 seconds"
+    ExpiresByType application/xml               "access plus 0 seconds"
+    ExpiresByType application/json              "access plus 0 seconds"
+    
+    # Recursos multimedia
+    ExpiresByType image/gif                     "access plus 4 months"
+    ExpiresByType image/png                     "access plus 4 months"
+    ExpiresByType image/jpeg                    "access plus 4 months"
+    ExpiresByType image/webp                    "access plus 4 months"
+    ExpiresByType image/avif                    "access plus 4 months"
+    ExpiresByType video/mp4                     "access plus 4 months"
+    ExpiresByType video/webm                    "access plus 4 months"
+    
+    # Fuentes web
+    ExpiresByType font/ttf                      "access plus 4 months"
+    ExpiresByType font/otf                      "access plus 4 months"
+    ExpiresByType font/woff                     "access plus 4 months"
+    ExpiresByType font/woff2                    "access plus 4 months"
+    ExpiresByType image/svg+xml                 "access plus 4 months"
+    
+    # CSS y JavaScript
+    ExpiresByType text/css                      "access plus 1 year"
+    ExpiresByType application/javascript        "access plus 1 year"
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 6. SEGURIDAD ACTIVA Y PROTECCIÓN DE CABECERAS
+# ----------------------------------------------------------------------
+<IfModule mod_headers.c>
+    # Previene que la tienda sea cargada dentro de un iframe en sitios externos (evita Clickjacking)
+    Header set X-Frame-Options "SAMEORIGIN"
+    
+    # Previene que el navegador intente adivinar el tipo de contenido (evita inyección de scripts camuflados)
+    Header set X-Content-Type-Options "nosniff"
+    
+    # Activa la protección contra XSS en navegadores heredados
+    Header set X-XSS-Protection "1; mode=block"
+    
+    # Controla cuánta información de referencia envía tu tienda a otros sitios
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 7. PROTECCIÓN Y BLOQUEO DE ARCHIVOS DEL SISTEMA
+# ----------------------------------------------------------------------
+# Denegar el acceso a archivos ocultos (como .git, .env, .htaccess, etc.)
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Denegar el acceso a archivos de configuración y logs comunes
+<FilesMatch "\.(bak|config|sql|fla|psd|ini|log|sh|inc|swp|dist)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# ----------------------------------------------------------------------
+# 8. DESACTIVACIÓN DE ETAGS PARA CACHÉ EXTREMA
+# ----------------------------------------------------------------------
+<IfModule mod_headers.c>
+    Header unset ETag
+</IfModule>
+FileETag None
+
+# ----------------------------------------------------------------------
+# 9. MANEJADOR DE PHP DE CPANEL (Eliminado para usar el global por defecto)
+# ----------------------------------------------------------------------

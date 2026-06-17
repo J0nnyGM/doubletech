@@ -1,0 +1,39 @@
+{
+    "companyName": "NombreEmpresa",
+    "domain": "tuempresa.com",
+    "logoUrl": "/img/logo.webp",
+    "phone1": "+573000000000",
+    "phone2": "+573000000001",
+    "email": "soporte@tuempresa.com",
+    "address": "Calle Ficticia #123, Medellín, Colombia",
+    "nit": "900.000.000-1",
+    "slogan": "Tu tienda de confianza",
+    "addiAllySlug": "tuempresa-ecommerce",
+    "facebookUrl": "https://www.facebook.com/tuempresa",
+    "instagramUrl": "https://www.instagram.com/tuempresa",
+    "tiktokUrl": "https://www.tiktok.com/@tuempresa",
+    "gaMeasurementId": "",
+    "gtmId": "",
+    "metaPixelId": "",
+    "googleAdsId": "",
+    "googleAdsLabel": "",
+    "colors": {
+        "primary": "#2563EB",
+        "primaryHover": "#1D4ED8",
+        "text": "#0F0F0F",
+        "secondaryBg": "#E6E6E6",
+        "mainBg": "#FFFFFF"
+    },
+    "paymentAccounts": {
+        "bancolombia": {
+            "holder": "Nombre Empresa SAS",
+            "nit": "900.000.000-1",
+            "number": "245-000000-00",
+            "type": "Ahorros"
+        },
+        "nequi": {
+            "holder": "Nombre Representante",
+            "number": "3000000001"
+        }
+    }
+}
